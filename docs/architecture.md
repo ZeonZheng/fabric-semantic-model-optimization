@@ -12,7 +12,7 @@ The solution separates deployment, recurring discovery, and benefit validation:
 6. Deterministic quality rules retain every finding while grading actionability, suppression, and implementation priority.
 7. A post-scan quality gate validates required rows, overview/detail counts, latest-analysis consistency, opportunity rollups, link integrity, priority bands, and implementation guidance before the Pipeline can report success.
 8. The Direct Lake semantic model uses one shared SQL endpoint expression, dynamically bound to the deployed Lakehouse SQL analytics endpoint ID and TDS connection string, to read eleven meaningful consumption tables centered on `semantic_models`.
-9. The report presents five visible analysis pages, synchronized workspace/model filters, a top actionable recommendation queue, and a hidden opportunity drillthrough page.
+9. The report presents three visible pages: Start here, Review issues, and Storage, with synchronized workspace/model scope and issue/action/evidence review.
 10. CU savings, if pursued, are measured separately with controlled before/after capacity metrics.
 
 ## Runtime flow
@@ -25,12 +25,10 @@ flowchart TD
     D --> Q[Quality grading]
     Q --> V[Contract validation]
     V --> E[Direct Lake model]
-    E --> F[Five-page report]
+    E --> F[Three-page report]
 ```
 
-The current implementation and acceptance baseline is the TEST tenant. PROD
-Private Link and XMLA network reachability are tracked as an external environment
-dependency and do not weaken the scanner's data-quality contract.
+Historical TEST and PROD acceptance is indexed in [docs index](README.md). Current environment selection and Track C validation status are maintained in [status](status.md).
 
 ## Deployment flow
 
@@ -64,8 +62,7 @@ not require a Fabric or tenant administrator role.
 Service-principal modes remain available for later unattended operation. Their
 precheck proves effective access by resolving only the configured workspace and
 listing semantic models inside that workspace; it does not enumerate tenant
-workspaces, principals, or roles. Secrets must come from Key Vault and must never
-be committed.
+workspaces, principals, or roles. Production secret management is an environment decision. The code also supports a test-only direct SPN credential mode. Credentials must stay outside committed source and saved notebook outputs. See [Track C](track-c.md) for the current POC decisions.
 
 The optional `governance_admin` profile adds an item-access snapshot through
 `list_item_access_details`. That is the only Fabric Admin API path. It is isolated
@@ -93,3 +90,7 @@ call with no observations records a zero count plus a plain-language explanation
 Unavailable capacity labels and model-size metadata are written under
 `optional_enrichment_warnings` in the analysis error payload without changing the
 core analysis status.
+
+## Agent consumption and Track C
+
+Fabric Data Agent, Copilot Studio and Teams configuration and historical acceptance are indexed in [data-agent](data-agent/README.md). Track C adds planned temporary authorization and revocation around scanning. This lifecycle has not yet passed runtime acceptance. The existing governance_admin enrichment snapshot is distinct from that planned lifecycle.
