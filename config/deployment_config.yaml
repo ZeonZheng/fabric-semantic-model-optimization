@@ -5,7 +5,7 @@ solution:
 source:
   repository_owner: ZeonZheng
   repository_name: fabric-semantic-model-optimization
-  branch: codex/m6-4
+  branch: codex/track-c-operationalization-governance
   solution_root: ""
 
 items:
