@@ -52,7 +52,7 @@ so a compatible Fabric Runtime is not rejected merely because its version differ
 
 ## Identity
 
-The current POC defaults to the signed-in Fabric user (`auth_mode = "user"`) and
+The existing M6 implementation defaults to the signed-in Fabric user (`auth_mode = "user"`) and
 the `workspace_user` scan profile. A pipeline-triggered notebook runs under the
 identity of the pipeline's last modifying user, which must have target-workspace
 and XMLA access. This default profile uses `sempy.fabric` workspace/model APIs and
@@ -65,7 +65,7 @@ listing semantic models inside that workspace; it does not enumerate tenant
 workspaces, principals, or roles. Production secret management is an environment decision. The code also supports a test-only direct SPN credential mode. Credentials must stay outside committed source and saved notebook outputs. See [Track C](track-c.md) for the current POC decisions.
 
 The optional `governance_admin` profile adds an item-access snapshot through
-`list_item_access_details`. That is the only Fabric Admin API path. It is isolated
+`list_item_access_details`. That is the only Fabric Admin API path in the existing scanner. It is isolated
 from core discovery and optimization status: a denied or unavailable governance
 snapshot is retained as an enrichment warning and cannot downgrade a successful
 BPA/VertiPaq analysis.
@@ -93,4 +93,22 @@ core analysis status.
 
 ## Agent consumption and Track C
 
-Fabric Data Agent, Copilot Studio and Teams configuration and historical acceptance are indexed in [data-agent](data-agent/README.md). Track C adds planned temporary authorization and revocation around scanning. This lifecycle has not yet passed runtime acceptance. The existing governance_admin enrichment snapshot is distinct from that planned lifecycle.
+Fabric Data Agent, Copilot Studio and Teams configuration and historical acceptance are indexed in [data-agent](data-agent/README.md). Track C V1 plans workspace-level temporary authorization around model-scoped scanning. The design was confirmed on 2026-12-07; implementation and runtime acceptance are pending. The existing governance_admin enrichment snapshot is distinct from that planned lifecycle.
+
+## Track C V1 target execution (planned, not deployed)
+
+```mermaid
+flowchart TD
+    A[Admin-hosted orchestration] --> B[Access baseline]
+    B --> C[Admin user grants temporary workspace role]
+    C --> D[Verify SPN effective access]
+    D --> E[Existing scanner with explicit model scope]
+    E --> F[Lakehouse and quality gate]
+    F --> G[Admin user revokes run-owned grant]
+    C -. failure .-> G
+    D -. failure .-> G
+    E -. failure .-> G
+    G --> H[Verify baseline restoration and audit]
+```
+
+Authorization scope is workspace-wide; scan scope remains restricted by existing parameters. The scanner SPN is distinct from the privileged admin user and notebook execution identity. No additional Entra Power BI/Graph API permissions or Fabric administrator role are planned for the scanner. Direct runtime credentials are sufficient for the POC; Key Vault is optional. Member is a proposed initial controlled-test role, not a proven least-privilege role. Production cancellation recovery, concurrency ownership, credential management and distribution/RLS follow the POC. See [Track C specification](track-c.md) for security boundaries, implementation order and acceptance criteria.
