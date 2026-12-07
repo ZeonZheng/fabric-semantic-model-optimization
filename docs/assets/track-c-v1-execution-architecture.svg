@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="930" viewBox="0 0 760 930" role="img" aria-labelledby="title desc">
+  <title id="title">Track C V1 — Workspace-level authorization, model-level scanning</title>
+  <desc id="desc">Planned SMO execution. Fabric Admin User checks access, grants a temporary workspace role and revokes only permissions added by the run. Scanner SPN uses runtime credentials to scan the selected model. Failures also lead to permission cleanup. Verify baseline restoration and record audit results. Workspace authorization is not model-level isolation.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="#64748b"/></marker>
+    <marker id="blueArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="#2563eb"/></marker>
+    <marker id="redArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="#b91c1c"/></marker>
+  </defs>
+  <rect width="760" height="930" rx="12" fill="#ffffff"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#172033">
+    <text x="28" y="33" font-size="21" font-weight="700">Track C V1 — Execution Architecture</text>
+    <text x="28" y="55" font-size="13" fill="#475569">Target design · M7.2.A POC · Not yet implemented or runtime-validated</text>
+    <!-- Independent identities -->
+    <rect x="28" y="77" width="340" height="98" rx="12" fill="#fff4e5" stroke="#c47816" stroke-width="2"/>
+    <rect x="392" y="77" width="340" height="98" rx="12" fill="#eef3ff" stroke="#2563eb" stroke-width="2"/>
+    <g text-anchor="middle">
+      <text x="198" y="106" font-size="22" font-weight="600">Fabric Admin User</text>
+      <text x="198" y="132" font-size="17">Grant / Revoke</text>
+      <text x="198" y="153" font-size="14" fill="#475569">Privileged identity</text>
+      <text x="562" y="106" font-size="22" font-weight="600">Scanner SPN</text>
+      <text x="562" y="132" font-size="17">Client ID + runtime secret</text>
+      <text x="562" y="153" font-size="14" fill="#475569">No tenant admin privileges</text>
+    </g>
+    <!-- Workspace boundaries -->
+    <rect x="28" y="220" width="490" height="534" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="8 6"/>
+    <text x="49" y="250" font-size="16" font-weight="700">SMO HOST WORKSPACE</text>
+    <rect x="550" y="363" width="182" height="295" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+    <text x="641" y="390" text-anchor="middle" font-size="17" font-weight="600">Target Workspace</text>
+    <text x="641" y="409" text-anchor="middle" font-size="12" fill="#475569">Temporary role covers all items</text>
+    <!-- Connections drawn under boxes -->
+    <g fill="none" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M198 175V267" stroke="#64748b" marker-end="url(#arrow)"/>
+      <path d="M562 175V198H532V489H489" stroke="#2563eb" marker-end="url(#blueArrow)"/>
+      <path d="M273 337V360M273 430V453M273 523V546M273 616V639" stroke="#64748b" marker-end="url(#arrow)"/>
+      <path d="M489 395H550M489 581H550" stroke="#c47816" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M489 489H540V447H563" stroke="#2563eb" stroke-width="2.2" marker-end="url(#blueArrow)"/>
+      <path d="M57 395H42V581H57M57 489H42" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#redArrow)"/>
+      <path d="M273 709V778" stroke="#64748b" marker-end="url(#arrow)"/>
+    </g>
+    <!-- Process -->
+    <g stroke-width="1.8">
+      <rect x="57" y="267" width="432" height="70" rx="10" fill="#eef1f5" stroke="#64748b"/>
+      <rect x="57" y="360" width="432" height="70" rx="10" fill="#fff4e5" stroke="#c47816"/>
+      <rect x="57" y="453" width="432" height="70" rx="10" fill="#eef3ff" stroke="#2563eb"/>
+      <rect x="57" y="546" width="432" height="70" rx="10" fill="#fff4e5" stroke="#c47816"/>
+      <rect x="57" y="639" width="432" height="70" rx="10" fill="#eef1f5" stroke="#64748b"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="273" y="294" font-size="20" font-weight="600">01 Check Existing Access</text>
+      <text x="273" y="318" font-size="15">Admin API · preserve baseline</text>
+      <text x="273" y="387" font-size="20" font-weight="600">02 Grant Workspace Role</text>
+      <text x="273" y="411" font-size="15">Temporary permission · verify SPN access</text>
+      <text x="273" y="480" font-size="20" font-weight="600">03 Run SMO Scanner</text>
+      <text x="273" y="504" font-size="15">SPN authentication · selected model only</text>
+      <text x="273" y="573" font-size="20" font-weight="600">04 Revoke Workspace Role</text>
+      <text x="273" y="597" font-size="15">Success or failure · run-owned grant only</text>
+      <text x="273" y="666" font-size="20" font-weight="600">05 Verify &amp; Audit</text>
+      <text x="273" y="690" font-size="15">Confirm baseline restoration</text>
+    </g>
+    <!-- Target models -->
+    <rect x="563" y="423" width="156" height="48" rx="7" fill="#e0eaff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="563" y="487" width="156" height="48" rx="7" fill="#eef1f5" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="563" y="551" width="156" height="48" rx="7" fill="#eef1f5" stroke="#94a3b8" stroke-width="1.5"/>
+    <g text-anchor="middle">
+      <text x="641" y="444" font-size="17" font-weight="600">Model 1</text>
+      <text x="641" y="459" font-size="11" fill="#1d4ed8">Selected for scan</text>
+      <text x="641" y="516" font-size="17">Model 2</text>
+      <text x="641" y="580" font-size="17">Model 3</text>
+      <text x="641" y="622" font-size="12" fill="#475569">Scan filter does not</text>
+      <text x="641" y="638" font-size="12" fill="#475569">restrict granted access.</text>
+    </g>
+    <rect x="57" y="778" width="675" height="61" rx="11" fill="#e9f7f4" stroke="#0f766e" stroke-width="2"/>
+    <text x="394.5" y="803" text-anchor="middle" font-size="20" font-weight="600">SMO Analytics Lakehouse / Audit</text>
+    <text x="394.5" y="824" text-anchor="middle" font-size="13" fill="#475569">Scan results, quality gate and run evidence</text>
+    <!-- Legend -->
+    <path d="M28 862H52" stroke="#c47816" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="59" y="866" font-size="12" fill="#475569">Workspace permission</text>
+    <path d="M248 862H272" stroke="#2563eb" stroke-width="2" marker-end="url(#blueArrow)"/>
+    <text x="279" y="866" font-size="12" fill="#475569">Selected model scan</text>
+    <path d="M472 862H496" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="503" y="866" font-size="12" fill="#475569">Failure / uncertain outcome cleanup</text>
+    <text x="28" y="895" font-size="12" fill="#475569">Workspace-level authorization, model-level scanning · Key Vault optional</text>
+    <text x="28" y="914" font-size="11" fill="#64748b">The Track C specification governs detailed preflight, credential safety, cleanup and acceptance.</text>
+  </g>
+</svg>
