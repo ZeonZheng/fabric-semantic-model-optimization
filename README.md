@@ -63,7 +63,7 @@ python tests/validate_repo.py
 
 ## 部署来源
 
-本分支用于 Track C 开发。现有 bootstrap 与 manifest 的部署来源仍为 `codex/m6-4`，验证脚本也检查该基线。部署前务必确认实际要部署的 ref。切换来源需同步修改 bootstrap、manifest 与验证约束并完成验证，见 [开发指南](docs/development.md)。
+本分支用于 Track C 开发及测试部署。自 2026-12-07 起，bootstrap、manifest 与验证脚本统一指向 `codex/track-c-operationalization-governance`；`codex/m6-4` 保留为历史 M6 基线。请使用当前分支的最新版部署 Notebook，旧的云端 Notebook 不会自动更新。部署前核对实际 ref/commit，按 [开发指南](docs/development.md) 执行验证。配置切换不代表已完成云端部署。
 
 ## 项目边界
 
