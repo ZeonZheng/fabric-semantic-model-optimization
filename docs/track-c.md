@@ -74,7 +74,7 @@ Power BI Dataset POST/PUT 权限接口明确不支持 App principal 直接授权
 
 ## M7.2.A 实施顺序（下一位 Agent 执行入口）
 
-1. 由负责人指定可运行租户、SMO Host workspace、受控目标 workspace/model、允许的身份与授权范围。核对实际部署版本/ref；当前 bootstrap/manifest 仍指向 codex/m6-4，不静默切换。
+1. 由负责人指定可运行租户、SMO Host workspace、受控目标 workspace/model、允许的身份与授权范围。核对实际部署版本/ref；当前 bootstrap/manifest/validate_manifest 已统一指向 codex/track-c-operationalization-governance；使用新版部署 Notebook 并完成本地验证，不假设云端已切换。
 2. 检查现有 SPN auth 代码和 collector 调用路径；验证 admin token、SPN token、安全凭据注入及基线访问。区分 401/403 与网络、capacity、模型不可用等故障。不要重启已停止的 TEST 路径。
 3. 在无预先有效访问的测试目标上，持久记录授权意图、初始直接角色及有效访问结果。若原有直接/间接权限存在或身份不清晰，停止本次隔离 POC，不覆盖或撤销已有权限。
 4. Admin API 临时 grant，核验角色与 SPN 实际访问；采用有界轮询、处理 429/Retry-After。未生效不扫描。
