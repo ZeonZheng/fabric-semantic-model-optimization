@@ -19,7 +19,7 @@
 
 ## 当前执行边界
 
-2026-11-30 的 TEST 路径已由项目负责人停止。M7.2.A 等待确定运行环境。进入云端操作前核对租户、workspace、目标模型及实际部署 ref。代码中的 SPN 模式存在，运行验收仍待完成。
+2026-11-30 的 TEST 路径已由项目负责人停止。M7.2.A 等待确定运行环境。进入云端操作前核对租户、workspace、目标模型及实际部署 ref。代码中的 SPN 模式存在，运行验收仍待完成。当前 bootstrap、manifest 和 validate_manifest 的部署来源已统一为 `codex/track-c-operationalization-governance`；不得误用旧的 `codex/m6-4` 部署 Notebook。云端实际版本及 ref 仍需核验。
 
 凭据、token、客户数据与未脱敏输出应使用仓库外的安全位置。临时授权设计须保留原有权限，并记录本轮新增权限的清理结果。
 
