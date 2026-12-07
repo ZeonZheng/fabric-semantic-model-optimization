@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 代码基线 | Solution 0.6.22 / Scanner 2.6.6 | manifest 与 Notebook |
 | 开发分支 | codex/track-c-operationalization-governance | 当前工作分支 |
-| 部署来源 | codex/m6-4 | bootstrap、manifest、现有验证约束 |
+| 部署来源（代码配置） | codex/track-c-operationalization-governance | bootstrap、manifest、validate_manifest 统一切换；云端未重新部署 |
 | M6 扫描/报表 | 已有历史验收 | M6.5 / M6.6 文档 |
 | M6.7 Agent 消费层 | 已有历史验收 | M6.7.1–M6.7.4 文档 |
 | M7.1 | 核心方向已确认，需求已整理 | 当前会话决定与 track-c.md |
@@ -31,6 +31,8 @@
 4. 验证成功与失败清理路径，记录脱敏运行证据；通过后再推进 Pipeline 自动化、降权和模型级授权研究。
 
 ## 最近更新
+
+- 2026-12-07 按负责人要求切换部署来源至 `codex/track-c-operationalization-governance`，同步 bootstrap、manifest、验证约束及交接文档。未修改 Solution/Scanner 版本或云端资源；完整 Python 回归及云端验证待执行。
 
 - 2026-12-07 负责人确认 Workspace-level Access First；规格补充身份分离、Key Vault 非必需、Admin API、POC 顺序及验收边界。仅文档更新，未执行真实授权、扫描或撤权。
 
