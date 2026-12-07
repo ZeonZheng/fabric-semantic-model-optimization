@@ -68,8 +68,8 @@ def validate_manifest() -> None:
     deploy_source = "\n".join(
         "".join(cell.get("source", [])) for cell in deploy_notebook["cells"]
     )
-    if configured_branch != "codex/m6-4":
-        fail(f"Development deployment must use codex/m6-4, found {configured_branch}.")
+    if configured_branch != "codex/track-c-operationalization-governance":
+        fail(f"Development deployment must use codex/track-c-operationalization-governance, found {configured_branch}.")
     if f'branch = "{configured_branch}"' not in deploy_source:
         fail("Deployment notebook and manifest source branches differ.")
     if "configured_branch != branch" not in deploy_source:
