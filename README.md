@@ -35,6 +35,12 @@
 
 扫描器读取目标模型，将分析结果写入方案 Lakehouse。Track C 计划加入临时 workspace 授权、撤权和运行审计（尚未实现及实测），详见规格中的实现及验证状态。
 
+## Track C V1 执行架构（待实施）
+
+![Track C V1 — Workspace-level authorization, model-level scanning](docs/assets/track-c-v1-execution-architecture.svg)
+
+V1 采用 workspace 级临时授权、指定模型扫描及撤权核验。此图为目标设计，尚未完成运行验收。详细实施与安全约束见 [Track C 规格](docs/track-c.md)。
+
 ## 仓库地图
 
 | 路径 | 内容 |
