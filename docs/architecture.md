@@ -97,6 +97,10 @@ Fabric Data Agent, Copilot Studio and Teams configuration and historical accepta
 
 ## Track C V1 target execution (planned, not deployed)
 
+![Track C V1 — Workspace-level authorization, model-level scanning](assets/track-c-v1-execution-architecture.svg)
+
+The SVG is the visual overview; the following Mermaid flow and [Track C specification](track-c.md) retain detailed control-flow and security constraints. Update the SVG together with the specification when the execution design changes.
+
 ```mermaid
 flowchart TD
     A[Admin-hosted orchestration] --> B[Access baseline]
