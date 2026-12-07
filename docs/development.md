@@ -30,9 +30,9 @@ Notebook 更新器以现有 Notebook 为输入，嵌入规则并替换特定 cel
 
 ## 分支及版本
 
-当前开发分支为 codex/track-c-operationalization-governance。部署来源仍固定 codex/m6-4，是继承的 M6 基线配置。直接运行现有 bootstrap 将下载该来源。
+当前开发及测试部署分支为 `codex/track-c-operationalization-governance`。2026-12-07 已同步切换 bootstrap、manifest 及 validate_manifest 的分支约束。`codex/m6-4` 保留为历史 M6 基线。重新下载/导入当前分支的 bootstrap 才会默认下载新分支；已部署的旧 Notebook 不会自动更新。
 
-准备部署 Track C 时，同步调整 bootstrap 的 branch、manifest 的 source.branch 和 validate_manifest 中的分支约束。先在指定 ref 验证，再执行云端部署。记录实际 ref/commit 与运行版本，避免用开发分支名称推断云端版本。
+未来切换来源时，必须同步调整 bootstrap 的 branch、manifest 的 source.branch 和 validate_manifest 中的分支约束。保留 bootstrap 对下载 manifest 的来源一致性检查。先运行 `python tests/validate_repo.py`，再执行批准的云端部署。记录实际 ref/commit 与运行版本，避免用开发分支名称推断云端版本。
 
 Solution 与 Scanner 版本分别维护。功能发布时同步相应配置、Notebook metadata/常量、更新器及验证断言。纯文档整理无需升级运行版本。
 
