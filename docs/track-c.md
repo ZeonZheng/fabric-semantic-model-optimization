@@ -26,6 +26,10 @@ Preflight 检查 SPN 所在允许组、适用的 Fabric/Power BI public API tena
 
 ## V1 目标执行架构
 
+![Track C V1 — Workspace-level authorization, model-level scanning](assets/track-c-v1-execution-architecture.svg)
+
+上图用于快速理解身份分离、workspace 级授权和 model 级扫描范围；以下流程及验收条款为详细实施依据。图形源文件为 SVG，设计变更时同步维护。
+
 ```mermaid
 flowchart TD
     A[Validate request and identity] --> B[Snapshot existing workspace access]
