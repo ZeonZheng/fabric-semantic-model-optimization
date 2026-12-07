@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-当前迭代为 **Track C — Operationalization & Governance**。M7.1 核心方向已由项目负责人确认，M7.2.A 的运行验证等待可用环境。2026-11-30 的 TEST 测试路径已停止。完整状态、阻塞与下一步统一维护在 [项目状态](docs/status.md)。
+当前迭代为 **Track C — Operationalization & Governance**。M7.1 核心方向已由项目负责人确认，M7.2.A 的运行验证等待可用环境。2026-11-30 的 TEST 测试路径已停止。2026-12-07 已确认 V1 优先 Workspace-level 临时授权、Model-level 扫描，复用 SPN 认证，Key Vault 非必需；先验证 grant → scan → revoke，再整合 Pipeline。完整状态、阻塞与下一步统一维护在 [项目状态](docs/status.md)。
 
 代码基线为 Solution **0.6.22** / Scanner **2.6.6**。历史验收记录覆盖扫描质量、三页报表和 Agent 消费层。云端当前部署版本需要在执行前重新核验。
 
@@ -33,7 +33,7 @@
 | SMO_Analytics_Report | Start here、Review issues、Storage 三页报表 |
 | Fabric Data Agent / Copilot Studio / Teams | 已有配置和历史验收记录的 AI 消费层 |
 
-扫描器读取目标模型，将分析结果写入方案 Lakehouse。Track C 计划加入临时授权、撤权和运行审计，详见规格中的实现及验证状态。
+扫描器读取目标模型，将分析结果写入方案 Lakehouse。Track C 计划加入临时 workspace 授权、撤权和运行审计（尚未实现及实测），详见规格中的实现及验证状态。
 
 ## 仓库地图
 
