@@ -32,6 +32,8 @@
 
 ## 最近更新
 
+- 2026-12-16：负责人提供 PARTIAL 模型的 Spark SQL 结果：BPA、VPA SUCCEEDED；refresh history FAILED，API 返回 HTTP 415 InvalidRequest（仅支持 model-based dataset）；capacity_name 存在可选 warning。模型存储/连接模式及 API 失败根因尚未确认，不将 415 一概视作不适用；需排查模型类型、API 与环境行为。该失败导致 PARTIAL，非模型刷新本身已失败的证据。
+
 - 2026-12-16：负责人提供第二个模型扫描结果，报表显示 SUCCEEDED（Scanner 2.6.6）；此前另一个模型为 PARTIAL，具体 collector 错误仍待查询。基于仓库源码审查：扫描目标未限定 Import；DirectQuery、复合模型和跨模型依赖的完整覆盖尚未实测，Live Connection 薄报表应定位其源语义模型。PARTIAL 由启用的 BPA、VPA、metadata、refresh、usage 或 Direct Lake 步骤失败触发（若全部启用核心 BPA/VPA 都失败则为 FAILED）；详见操作指南。
 
 - 2026-12-16：负责人在可用环境使用已登录用户身份，通过 Fabric REST API 触发 Load_SMO_Data 的指定 workspace/model 扫描；POST 返回 202，GET 状态先为 InProgress，随后为 Completed，failureReason 为 null。负责人确认结果已出现在报表，显示 Scanner 2.6.6、扫描状态 PARTIAL；PARTIAL 的 collector 原因及完整性待核查。Pipeline 完成不等于全部扫描检查成功，也不证明 SPN、grant/revoke 或云端部署 ref 已验证。详见 [API 运行指南](runbooks/operations.md#通过-fabric-rest-api-运行与查询)。
