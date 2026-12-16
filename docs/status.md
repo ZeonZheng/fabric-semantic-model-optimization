@@ -25,16 +25,18 @@
 
 ## 下一步
 
-1. 排查 2026-12-16 报表中的 PARTIAL：核对本次 analysis ID、collector 错误和执行记录，确认未完成的检查及原因。确认后续 SPN POC 的运行环境和目标范围。
+1. 跟进 2026-12-16 的 Refresh History 415：确认目标模型类型和 API 行为；已确认该 collector 失败导致 PARTIAL。确认后续 SPN POC 的运行环境和目标范围。
 2. 执行者核对部署 ref、实际版本、SPN（无额外 Entra API permissions）、admin token、tenant settings、运行时凭据与权限基线。
 3. 在批准的受控 workspace/model 串行验证 Admin API workspace grant → SPN scan → revoke → 恢复基线；Member 是首轮建议角色，非已证实最小权限。
 4. 验证成功与失败清理路径，记录脱敏运行证据；通过后再推进 Pipeline 自动化、降权和模型级授权研究。
 
 ## 最近更新
 
+- 2026-12-16：复核状态分类、各 collector 的默认开关、Lakehouse 模式识别和落表路径；操作指南已补充字段说明。按负责人要求，模式覆盖验证及 Report 中按 analysis ID 展示各模块结果和用户可理解原因已列为 [后续待办](roadmap.md)，尚未实现或云端验证。
+
 - 2026-12-16：负责人提供 PARTIAL 模型的 Spark SQL 结果：BPA、VPA SUCCEEDED；refresh history FAILED，API 返回 HTTP 415 InvalidRequest（仅支持 model-based dataset）；capacity_name 存在可选 warning。模型存储/连接模式及 API 失败根因尚未确认，不将 415 一概视作不适用；需排查模型类型、API 与环境行为。该失败导致 PARTIAL，非模型刷新本身已失败的证据。
 
-- 2026-12-16：负责人提供第二个模型扫描结果，报表显示 SUCCEEDED（Scanner 2.6.6）；此前另一个模型为 PARTIAL，具体 collector 错误仍待查询。基于仓库源码审查：扫描目标未限定 Import；DirectQuery、复合模型和跨模型依赖的完整覆盖尚未实测，Live Connection 薄报表应定位其源语义模型。PARTIAL 由启用的 BPA、VPA、metadata、refresh、usage 或 Direct Lake 步骤失败触发（若全部启用核心 BPA/VPA 都失败则为 FAILED）；详见操作指南。
+- 2026-12-16：负责人提供第二个模型扫描结果，报表显示 SUCCEEDED（Scanner 2.6.6）；此前另一个模型为 PARTIAL；后续查询确认 refresh history 失败，具体原因仍待分析。基于仓库源码审查：扫描目标未限定 Import；DirectQuery、复合模型和跨模型依赖的完整覆盖尚未实测，Live Connection 薄报表应定位其源语义模型。PARTIAL 由启用的 BPA、VPA、metadata、refresh、usage 或 Direct Lake 步骤失败触发（若全部启用核心 BPA/VPA 都失败则为 FAILED）；详见操作指南。
 
 - 2026-12-16：负责人在可用环境使用已登录用户身份，通过 Fabric REST API 触发 Load_SMO_Data 的指定 workspace/model 扫描；POST 返回 202，GET 状态先为 InProgress，随后为 Completed，failureReason 为 null。负责人确认结果已出现在报表，显示 Scanner 2.6.6、扫描状态 PARTIAL；PARTIAL 的 collector 原因及完整性待核查。Pipeline 完成不等于全部扫描检查成功，也不证明 SPN、grant/revoke 或云端部署 ref 已验证。详见 [API 运行指南](runbooks/operations.md#通过-fabric-rest-api-运行与查询)。
 
