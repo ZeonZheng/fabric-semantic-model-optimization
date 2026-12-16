@@ -1,6 +1,6 @@
 # 当前项目状态
 
-更新日期 2026-12-07。此文件是当前进度的统一入口，历史记录通过文档索引追溯。
+更新日期 2026-12-16。此文件是当前进度的统一入口，历史记录通过文档索引追溯。
 
 | 项目 | 当前状态 | 依据 |
 | --- | --- | --- |
@@ -21,16 +21,18 @@
 
 2026-11-30，项目负责人报告 TEST tenant 无 Fabric capacity，并决定停止该环境测试。浏览器观察到两个 Notebook 无法打开，容量缺失与错误之间的因果关系未经独立验证。当前任务应选择可用运行环境。
 
-此前未调用授权 API、未启动扫描、本轮未新增权限。历史 TEST / PROD 成功记录描述其记录时点，云端当前状态与部署版本仍需重新确认。
+截至 2026-12-07 的授权 POC 尚未调用授权 API、未启动 SPN 扫描或新增权限。2026-12-16 的用户身份 API 扫描验证独立于该 POC。历史 TEST / PROD 成功记录描述其记录时点，云端当前状态与部署版本仍需重新确认。
 
 ## 下一步
 
-1. 项目负责人确定具备运行条件的租户、执行 workspace 和目标测试模型。
+1. 排查 2026-12-16 报表中的 PARTIAL：核对本次 analysis ID、collector 错误和执行记录，确认未完成的检查及原因。确认后续 SPN POC 的运行环境和目标范围。
 2. 执行者核对部署 ref、实际版本、SPN（无额外 Entra API permissions）、admin token、tenant settings、运行时凭据与权限基线。
 3. 在批准的受控 workspace/model 串行验证 Admin API workspace grant → SPN scan → revoke → 恢复基线；Member 是首轮建议角色，非已证实最小权限。
 4. 验证成功与失败清理路径，记录脱敏运行证据；通过后再推进 Pipeline 自动化、降权和模型级授权研究。
 
 ## 最近更新
+
+- 2026-12-16：负责人在可用环境使用已登录用户身份，通过 Fabric REST API 触发 Load_SMO_Data 的指定 workspace/model 扫描；POST 返回 202，GET 状态先为 InProgress，随后为 Completed，failureReason 为 null。负责人确认结果已出现在报表，显示 Scanner 2.6.6、扫描状态 PARTIAL；PARTIAL 的 collector 原因及完整性待核查。Pipeline 完成不等于全部扫描检查成功，也不证明 SPN、grant/revoke 或云端部署 ref 已验证。详见 [API 运行指南](runbooks/operations.md#通过-fabric-rest-api-运行与查询)。
 
 - 2026-12-07 按负责人要求切换部署来源至 `codex/track-c-operationalization-governance`，同步 bootstrap、manifest、验证约束及交接文档。未修改 Solution/Scanner 版本或云端资源；完整 Python 回归及云端验证待执行。
 
