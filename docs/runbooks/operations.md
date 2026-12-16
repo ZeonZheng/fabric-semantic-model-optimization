@@ -57,6 +57,16 @@ Authorization: Bearer <fabric-access-token>
 
 本次验证 GET 先显示 InProgress，再显示 Completed 且 failureReason 为 null；负责人确认报表中出现目标模型的结果，Scanner 2.6.6，扫描状态为 PARTIAL。下一步根据本次 analysis ID 检查运行记录和 collector 错误；不能据此认定全部检查成功。本次仅验证用户身份运行，SPN 与临时授权/撤权闭环尚未验证；云端部署 ref 未确认。
 
+## 扫描状态与模式边界
+
+基于 Track C 仓库的 Scanner 2.6.6 实现，云端实际部署 ref 尚未独立核验：
+
+- 启用的 BPA 和 VPA 全部 FAILED 时，模型标记 FAILED；否则 BPA、VPA、metadata、refresh、usage、Direct Lake 任一步为 FAILED 时标记 PARTIAL；其余情况 SUCCEEDED。NOT_RUN 和 NOT_APPLICABLE 不会触发 PARTIAL，因此 SUCCEEDED 不代表所有功能都运行。
+- 可选 capacity、model size、access snapshot 的 warning 不进入上述判定。PARTIAL 模型仍可输出成功组件的数据；默认配置下 PARTIAL 本身不会令 Notebook 抛错，Pipeline 可 Completed。
+- 在 Lakehouse 查询 `analysis_control.semantic_model_analysis_runs` 的 `analysis_id`、组件状态和 `error_details`，从 `analysis_errors` 确定失败组件及原因；metadata 状态可能不单列，但错误可见于 error_details。先核对目标 analysis ID。
+- 扫描器没有 Import-only 的目标筛选，BPA、模型元数据等尝试对指定模型执行；VPA 与存储建议依赖实际可用的 VertiPaq 信息。Direct Lake 检查依赖 VPA 分区识别，VPA 失败或无法识别时 storage_mode 可能是 UNKNOWN，使 Direct Lake 检查被标记 NOT_APPLICABLE，不能视作已覆盖。
+- DirectQuery、复合模型、上下游语义模型与跨 workspace 权限和依赖覆盖尚未端到端验证。纯 Live Connection 薄报表应查找并扫描它使用的源语义模型；外部 Analysis Services Live Connection 的覆盖未验证。未发现自动递归发现并逐个扫描上游模型的实现。
+
 ## Track C 验收
 
 按 [规格](../track-c.md) 验证授权前基线、临时授权、实际扫描身份、结果及撤权。当前自动化闭环仍待实现与实测。
