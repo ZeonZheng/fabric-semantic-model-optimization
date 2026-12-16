@@ -67,6 +67,24 @@ Authorization: Bearer <fabric-access-token>
 - 扫描器没有 Import-only 的目标筛选，BPA、模型元数据等尝试对指定模型执行；VPA 与存储建议依赖实际可用的 VertiPaq 信息。Direct Lake 检查依赖 VPA 分区识别，VPA 失败或无法识别时 storage_mode 可能是 UNKNOWN，使 Direct Lake 检查被标记 NOT_APPLICABLE，不能视作已覆盖。
 - DirectQuery、复合模型、上下游语义模型与跨 workspace 权限和依赖覆盖尚未端到端验证。纯 Live Connection 薄报表应查找并扫描它使用的源语义模型；外部 Analysis Services Live Connection 的覆盖未验证。未发现自动递归发现并逐个扫描上游模型的实现。
 
+### 组件状态与存储模式的持久化
+
+| 分析 / 补充步骤 | 标准默认值 | 历史表状态字段 | 纳入总体状态 |
+| --- | --- | --- | --- |
+| BPA | 开启 | `best_practice_analysis_status` | 是，核心 |
+| VertiPaq | 开启 | `storage_analysis_status` | 是，核心 |
+| 模型元数据 | 开启 | 无独立列；失败时查看 `error_details.analysis_errors.model_metadata` | 是 |
+| 刷新历史 | 开启 | `refresh_history_status` | 是 |
+| 未使用对象 | 关闭 | `object_usage_analysis_status` | 是 |
+| Direct Lake fallback | 开启，仅识别为 Direct Lake 时执行 | `direct_lake_analysis_status` | 是 |
+| Item access snapshot | workspace_user 下不适用；governance_admin 尝试 | `item_access_snapshot_status` | 否，属于可选补充 |
+
+上述状态字段及 `error_details` 位于 `analysis_control.semantic_model_analysis_runs`，一行对应 analysis ID 与模型。这里记录的是仓库标准默认值；云端实际配置和部署 ref 仍需核实。设置多个核心项时，仅当全部已启用的 BPA / VertiPaq 失败才返回 FAILED；未启用的不算。没有核心项启用时，只要其他分析失败为 PARTIAL，否则为 SUCCEEDED。
+
+Scanner 的 `detect_storage_mode` 从 `vertipaq_analyzer` 的 partitions 返回结果读取 Mode / Storage Mode / Partition Mode，汇集非空值为排序后的逗号分隔字符串；没有信息或 VPA 失败时维持 `UNKNOWN`。它不是独立确认全部模型模式的机制，混合模式和分区识别需验证。成功或 PARTIAL 的结果写入 `semantic_model_metadata.semantic_models.storage_mode` 和 `semantic_model_optimization.semantic_model_optimization_overview.storage_mode`；技术层 `smopt.smopt_model_scan` 和 `smopt.smopt_dim_model` 也记录 storage_mode。业务表为最新可用状态，历史分析表没有独立 storage_mode 字段。业务维度可能保留早先可用结果，使用时须对照 analysis ID。
+
+待改进：独立识别并明确 UNKNOWN / NOT_EVALUATED，验证 Import、DirectQuery、Direct Lake、混合模式及 VPA 失败情况；覆盖与错误分类必须以测试为准，不能把所有 415 静默转为不适用。报表规划及验收见 [路线图](../roadmap.md)。
+
 ## Track C 验收
 
 按 [规格](../track-c.md) 验证授权前基线、临时授权、实际扫描身份、结果及撤权。当前自动化闭环仍待实现与实测。
