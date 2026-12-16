@@ -21,6 +21,42 @@
 
 最新执行失败时，业务表可能保留之前可用分析。对照执行历史和当前业务状态解读结果。
 
+## 通过 Fabric REST API 运行与查询
+
+2026-12-16 已用登录用户身份验证以下流程；扫描目标与运行信息保存在受控环境，不将实际 ID 或令牌提交到仓库。
+
+### 触发 Pipeline
+
+```http
+POST https://api.fabric.microsoft.com/v1/workspaces/{pipelineWorkspaceId}/items/{pipelineId}/jobs/Pipeline/instances
+Authorization: Bearer <fabric-access-token>
+Content-Type: application/json
+```
+
+```json
+{
+  "executionData": {
+    "parameters": {
+      "workspace_ids": "<target-model-workspace-id>",
+      "model_ids_optional": "<target-model-id>"
+    }
+  }
+}
+```
+
+路径中的 workspace 和 item 指 Pipeline；Body 指向目标模型及其 workspace。保持 model_ids_optional 非空以限定单模型。202 Accepted 表示请求已接收，不表示任务完成。保存响应头 Location（包含 job instance ID）和 Retry-After；查询前至少等待指定秒数。不要直接把 Location 当成已登录网页：它是需要认证的 GET API。
+
+### 查询运行状态
+
+```http
+GET https://api.fabric.microsoft.com/v1/workspaces/{pipelineWorkspaceId}/items/{pipelineId}/jobs/instances/{jobInstanceId}
+Authorization: Bearer <fabric-access-token>
+```
+
+可在 Fabric REST API Try It 中选择 Job Scheduler → Get Item Job Instance，使用相同的 Pipeline workspace ID、Pipeline ID 和 Location 中的 job instance ID。200 表示查询成功；检查 status 和 failureReason，Completed 表示 Pipeline job 完成，Failed 则检查故障原因。参见 [Get Item Job Instance](https://learn.microsoft.com/en-us/rest/api/fabric/core/job-scheduler/get-item-job-instance) 和 [Run On Demand Item Job](https://learn.microsoft.com/en-us/rest/api/fabric/core/job-scheduler/run-on-demand-item-job)。
+
+本次验证 GET 先显示 InProgress，再显示 Completed 且 failureReason 为 null；负责人确认报表中出现目标模型的结果，Scanner 2.6.6，扫描状态为 PARTIAL。下一步根据本次 analysis ID 检查运行记录和 collector 错误；不能据此认定全部检查成功。本次仅验证用户身份运行，SPN 与临时授权/撤权闭环尚未验证；云端部署 ref 未确认。
+
 ## Track C 验收
 
 按 [规格](../track-c.md) 验证授权前基线、临时授权、实际扫描身份、结果及撤权。当前自动化闭环仍待实现与实测。
